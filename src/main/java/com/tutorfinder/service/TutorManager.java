@@ -7,67 +7,73 @@ import java.util.List;
 public class TutorManager {
     private List<Tutor> tutorList = new ArrayList<>();
 
+    // Thêm gia sư vào danh sách
     public void addTutor(Tutor tutor) {
         tutorList.add(tutor);
     }
 
+    // Hiển thị tất cả gia sư
     public void showAllTutors() {
+        if (tutorList.isEmpty()) {
+            System.out.println("Hiện chưa có gia sư nào.");
+            return;
+        }
         for (Tutor t : tutorList) {
             t.displayInfo();
         }
     }
 
+    // Tìm kiếm theo môn học
     public void searchBySubject(String subject) {
+        boolean found = false;
         for (Tutor t : tutorList) {
-            if (t.getSubject().toLowerCase().contains(subject.toLowerCase())) {
+            if (t.getSubject().equalsIgnoreCase(subject) && t.isApproved()) {
                 t.displayInfo();
+                found = true;
             }
         }
+        if (!found) System.out.println("Không tìm thấy gia sư môn: " + subject);
     }
 
+    // Admin duyệt gia sư
+    public void approveTutor(String id) {
+        for (Tutor t : tutorList) {
+            if (t.getId().equals(id)) {
+                t.setApproved(true);
+                System.out.println("✅ Đã duyệt gia sư: " + t.getFullName());
+                return;
+            }
+        }
+        System.out.println("❌ Không tìm thấy ID gia sư.");
+    }
+
+    // Xóa gia sư
+    public void deleteTutor(String id) {
+        tutorList.removeIf(t -> t.getId().equals(id));
+        System.out.println("✅ Đã thực hiện lệnh xóa.");
+    }
+
+    // Cập nhật giá (Cho Tutor)
     public void updateHourlyRate(String id, double newRate) {
         for (Tutor t : tutorList) {
             if (t.getId().equals(id)) {
                 t.setHourlyRate(newRate);
-                System.out.println("Cập nhật thành công!");
+                System.out.println("✅ Đã cập nhật học phí mới.");
                 return;
             }
         }
-        System.out.println("Không tìm thấy ID!");
     }
 
-    public void deleteTutor(String id) {
-        tutorList.removeIf(t -> t.getId().equals(id));
-        System.out.println("Đã xóa xong!");
-    }
-    // UC09: Admin duyệt gia sư
-    public void approveTutor(String tutorId) {
-        for (Tutor t : tutorList) {
-            if (t.getId().equals(tutorId)) {
-                if (t.isApproved()) {
-                    System.out.println("Gia sư này đã được duyệt từ trước rồi!");
-                } else {
-                    t.setApproved(true);
-                    System.out.println("Thành công: Đã duyệt hồ sơ cho gia sư " + t.getFullName());
-                }
-                return;
-            }
-        }
-        System.out.println("Lỗi: Không tìm thấy gia sư có ID " + tutorId);
-    }
-    // đánh giá gia sư
+    // Đánh giá sao
     public void rateTutor(String id, double stars) {
-        if (stars < 1 || stars > 5) {
-            System.out.println("Số sao 1 đến 5!");
-            return;
-        }
         for (Tutor t : tutorList) {
             if (t.getId().equals(id)) {
                 t.addRating(stars);
-                System.out.println("Đã đánh giá " + stars + " sao cho gia sư " + t.getFullName());
+                System.out.println("✅ Cảm ơn bạn đã đánh giá!");
                 return;
             }
         }
-        System.out.println("Không tìm thấy ID gia sư.");
     }
+
+    public List<Tutor> getTutorList() { return tutorList; }
 }
