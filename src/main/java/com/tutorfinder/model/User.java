@@ -1,37 +1,26 @@
 package com.tutorfinder.model;
 
-public class User {
-    // Các thuộc tính
+public abstract class User {
     protected String id;
     protected String fullName;
     protected String email;
-    protected String phoneNumber;
-    protected String password;
+    protected String password; // Cho UC02
+    protected double balance;  // Cho UC06 (Ví ảo)
 
-    // Constructor
-    public User() {}
-
-    public User(String id, String fullName, String email, String phoneNumber, String password) {
+    public User(String id, String fullName, String email, String password) {
         this.id = id;
         this.fullName = fullName;
         this.email = email;
-        this.phoneNumber = phoneNumber;
         this.password = password;
+        this.balance = 0.0;
     }
 
-    // Getter and Setter
-    public String getFullName() {
-        return fullName;
-    }
+    // Getter & Setter cần thiết
+    public String getId() { return id; }
+    public String getFullName() { return fullName; }
+    public String getPassword() { return password; }
+    public double getBalance() { return balance; }
+    public void setBalance(double balance) { this.balance = balance; }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    // In thông tin cơ bản để kiểm tra
-    public void displayInfo() {
-        System.out.println("ID: " + id);
-        System.out.println("Name: " + fullName);
-        System.out.println("Email: " + email);
-    }
+    public abstract void displayInfo();
 }
