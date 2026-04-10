@@ -1,14 +1,14 @@
-package com.tutorfinder;
+package com.tutorfinder.model;
 
 import com.tutorfinder.model.User;
 
 public class Main {
     public static void main(String[] args) {
-        // Tạo thử một đối tượng User
-        User testUser = new User("001", "Nguyen Van A", "tutor@gmail.com", "0987654321", "123456");
+        Tutor tutor = new Tutor("T01", "Mr. hoa", "hoa@edu.com", "toán", 200000);
+        Student student = new Student("S01", "Hieu Vu", "hieu@student.com", 9);
 
-        // Gọi hàm hiển thị thông tin để xem kết quả
-        System.out.println("--- KẾT QUẢ KIỂM TRA ĐỐI TƯỢNG USER ---");
-        testUser.displayInfo();
+        tutor.displayInfo();
+        System.out.println("----------------");
+        student.displayInfo();
     }
 }

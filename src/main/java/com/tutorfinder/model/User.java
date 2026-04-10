@@ -10,6 +10,7 @@ public class User {
 
     // Constructor
     public User() {}
+
     public User(String id, String fullName, String email, String phoneNumber, String password) {
         this.id = id;
         this.fullName = fullName;
