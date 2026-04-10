@@ -40,4 +40,34 @@ public class TutorManager {
         tutorList.removeIf(t -> t.getId().equals(id));
         System.out.println("Đã xóa xong!");
     }
+    // UC09: Admin duyệt gia sư
+    public void approveTutor(String tutorId) {
+        for (Tutor t : tutorList) {
+            if (t.getId().equals(tutorId)) {
+                if (t.isApproved()) {
+                    System.out.println("Gia sư này đã được duyệt từ trước rồi!");
+                } else {
+                    t.setApproved(true);
+                    System.out.println("Thành công: Đã duyệt hồ sơ cho gia sư " + t.getFullName());
+                }
+                return;
+            }
+        }
+        System.out.println("Lỗi: Không tìm thấy gia sư có ID " + tutorId);
+    }
+    // đánh giá gia sư
+    public void rateTutor(String id, double stars) {
+        if (stars < 1 || stars > 5) {
+            System.out.println("Số sao 1 đến 5!");
+            return;
+        }
+        for (Tutor t : tutorList) {
+            if (t.getId().equals(id)) {
+                t.addRating(stars);
+                System.out.println("Đã đánh giá " + stars + " sao cho gia sư " + t.getFullName());
+                return;
+            }
+        }
+        System.out.println("Không tìm thấy ID gia sư.");
+    }
 }

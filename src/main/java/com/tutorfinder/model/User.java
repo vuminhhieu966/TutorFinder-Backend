@@ -23,4 +23,13 @@ public abstract class User {
     public void setBalance(double balance) { this.balance = balance; }
 
     public abstract void displayInfo();
+    // Hàm nạp tiền hoặc trừ tiền (amount dương là nạp, âm là trừ)
+    public boolean updateBalance(double amount) {
+        if (this.balance + amount < 0) {
+            System.out.println("Tài khoản không đủ số dư!");
+            return false;
+        }
+        this.balance += amount;
+        return true;
+    }
 }
